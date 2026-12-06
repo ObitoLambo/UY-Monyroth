@@ -22,12 +22,14 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0
 a{color:var(--blue);text-decoration:none}
 .bar{max-width:210mm;margin:18px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
 .bar span{color:var(--mute)}
+.bar .dl{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:#12306a;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 4px 12px rgba(18,48,106,.25)}
+.bar .dl:hover{background:#1c4396}
 .page{width:210mm;height:297mm;margin:14px auto 22px;background:#fff;box-shadow:0 20px 50px rgba(18,48,106,.18);display:flex;flex-direction:column;overflow:hidden;break-after:page;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .page:last-of-type{break-after:auto}
 .band{position:relative;background-color:#12306a;color:#fff;overflow:hidden;background-image:radial-gradient(90mm 60mm at 85% 0%,rgba(120,160,245,.32),transparent 65%),radial-gradient(70mm 50mm at 0% 100%,rgba(201,151,28,.18),transparent 65%),repeating-linear-gradient(to bottom,transparent 0 23px,rgba(255,255,255,.05) 23px 24px)}
 .band::before{content:"";position:absolute;top:0;bottom:0;left:8mm;width:5px;border-inline:1.5px solid #ff6b7f;opacity:.85}
 .cover{padding:10mm 14mm 9mm 18mm;display:grid;grid-template-columns:28mm minmax(0,1fr) auto;gap:7mm;align-items:center}
-.cover img{width:28mm;aspect-ratio:343/512;object-fit:cover;border-radius:6px;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cover img{width:28mm;aspect-ratio:343/512;object-fit:cover;border-radius:6px;padding:2px;background:linear-gradient(150deg,#f6e3a1,#c9971c 34%,#fff1bf 52%,#a8790f 78%,#e9c766);box-shadow:0 8px 20px rgba(0,0,0,.35)}
 h1{font-size:32pt;line-height:1}
 .role{margin-top:5px;font-size:10.5pt;color:#c8d7f7;display:flex;align-items:center;gap:10px}
 .role::before{content:"";width:24px;height:1px;background:var(--gold)}
@@ -107,12 +109,12 @@ section:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
-<div class="bar"><a href="index.html">← Back to portfolio</a><span>Curriculum vitae · two A4 pages</span><a href="cover-letter.html">Cover letter →</a></div>
+<div class="bar"><a href="index.html">← Back to portfolio</a><a class="dl" href="Uy_Monyroth_CV.pdf" download><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download PDF</a><a href="cover-letter.html">Cover letter →</a></div>
 
 <!-- PAGE 1: who I am and what I do -->
 <main class="page" id="p1">
   <header class="band cover">
-    <img src="photo.png" alt="Portrait of Uy Monyroth">
+    <img src="portrait.jpg" alt="Portrait of Uy Monyroth">
     <div><h1>Uy Monyroth</h1><div class="role">Accounting Manager</div></div>
     <div class="ct">
       <div><small>Phone</small>(+855) 17 690 122</div>
@@ -195,7 +197,8 @@ section:last-child{margin-bottom:0}
       </dl></section>
       <section class="ref"><h2>Reference</h2>
 
-        <p>Available on request.</p>
+        <b>Mr. Soksan Moeun</b>
+        <p>Regional M&amp;E Manager, AHF Asia Bureau<br>AIDS Healthcare Foundation (AHF)<br>Contact details on request.</p>
 
       </section>
     </aside>
