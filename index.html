@@ -95,6 +95,7 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
 .cycle li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
 .cycle section:nth-child(2) li::before{background:color-mix(in srgb,var(--blue) 50%,var(--red))}
 .cycle section:nth-child(3) li::before{background:var(--red)}
+@media(min-width:901px){.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}.cycle section:nth-child(2)::after{display:none}.cycle section:nth-child(3){grid-column:1/-1}.cycle section:nth-child(3) ul{columns:2;column-gap:36px}.cycle section:nth-child(3) li{break-inside:avoid}}
 .tint{background:var(--panel)}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .skills>div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:10px;padding:18px;border:1px solid var(--rule);transition:border-color .2s,transform .2s}
@@ -281,13 +282,16 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
       <li>Analyse the monthly accounts and present them to the Board</li>
       <li>Handle LACMS and FWCMS updates, staff workbooks and work permits</li>
     </ul></section>
-    <section><div class="hd"><span class="ic"><svg class="x"><use href="#book"/></svg></span><h3>Every year<small>Audit, annual reports and budget</small></h3></div><ul>
-      <li>Prepare the annual P&amp;L, balance sheet and Tax on Profit declaration</li>
-      <li>Support external auditors and implement their recommendations</li>
-      <li>Prepare annual reports for the Ministry of Commerce and ACAR</li>
-      <li>Build the budget and cash-flow forecast for Board approval</li>
-      <li>Review accounting procedures for transparency and compliance</li>
-      <li>Prepare letters to GDT, MOC and ACAR; manage the foreigner quota</li>
+    <section><div class="hd"><span class="ic"><svg class="x"><use href="#book"/></svg></span><h3>Every year<small>Year-end monitoring and reporting</small></h3></div><ul>
+      <li>Liaise with the accounting firm and tax advisor on the annual report (P&amp;L and balance sheet) and the Tax on Profit declaration, meeting every GDT deadline</li>
+      <li>Liaise with the external auditor during fieldwork, respond to findings, implement recommendations and review the audit report</li>
+      <li>Prepare and update the annual report for the Ministry of Commerce (MOC)</li>
+      <li>Prepare and update the annual report for the Accounting and Auditing Regulator (ACAR)</li>
+      <li>Work with the school director on the budget and cash-flow forecast for Board approval</li>
+      <li>Review accounting procedures for transparency and compliance with tax and accounting standards</li>
+      <li>Review the year-end accounts, analyse them and present the annual report to the Board of Directors</li>
+      <li>Prepare letters to the authorities, such as GDT, MOC and ACAR</li>
+      <li>Liaise with the advisor on the foreign staff quota</li>
     </ul></section>
   </div>
 </div></section>
