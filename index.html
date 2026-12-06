@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uy Monyroth Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a confident, polished personal site for an accounting leader
+   IDEA a bound ledger: deep blue cloth cover, white ruled pages, red double margin rule
+   PICTURE the career ledger: every role and degree drawn to true time scale, lit on hover
+   COLOUR ledger blue cover band, white pages, ink, ledger red accent, a touch of award gold
+   TYPE 'Cormorant Garamond' for name, headings and figures; Inter for text
+   LAYOUT cover band with portrait and intro beside the ledger page; figures overlap the cover edge; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e121b);--ink:light-dark(#16181d,#e9ecf2);--mute:light-dark(#5a6070,#a3aabb);--blue:light-dark(#1f4ea3,#8fb0ff);--deep:light-dark(#12306a,#0b1d42);--red:light-dark(#c4122f,#ff6b7f);--panel:light-dark(#f3f6fb,#151b27);--rule:light-dark(#dde5f2,#252e42);--bar:light-dark(#1f4ea3,#5b82d6);--bar2:light-dark(#9db4dd,#3a4d78);--card:light-dark(#ffffff,#121826);--shadow:light-dark(0 10px 30px rgba(18,48,106,.12),0 10px 30px rgba(0,0,0,.45));--gold:#c9971c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,4vw,50px);margin-bottom:12px;text-wrap:balance}
+h2::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:16px}
+.ledger h2::after{display:none}
+h3{font-size:23px;font-weight:700;margin-bottom:6px}
+a{color:var(--blue)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 32px;font-size:17px}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:'Cormorant Garamond',serif;font-size:20px;margin-right:auto;font-weight:600}
+nav a{color:#cfdbf5;text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a.on{color:#fff;box-shadow:inset 0 -2px #fff}
+nav .cv{background:#fff;color:var(--deep)!important;padding:8px 16px;border-radius:6px;font-weight:600;box-shadow:none!important}
+nav .cv:hover{background:#ffd9df}
+.cover{background:var(--deep);color:#fff;position:relative;padding-bottom:clamp(96px,10vw,130px);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}
+.cover::before{content:"";position:absolute;top:0;bottom:0;left:max(calc(5vw - 22px),4px);width:6px;border-inline:2px solid #ff6b7f;opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.me{display:flex;flex-direction:column;gap:18px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.who{display:flex;gap:22px;align-items:center}
+.photo{width:clamp(120px,13vw,160px);aspect-ratio:343/512;object-fit:cover;border-radius:10px;border:4px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.35);flex:none}
+h1{font-size:clamp(46px,4.8vw,68px);font-weight:600;letter-spacing:-.005em}
+.role{font-size:18px;color:#b9cdf5;font-weight:500;margin-top:8px}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:#e6edfb;background:rgba(255,255,255,.1);border-radius:20px;padding:5px 14px;width:max-content;max-width:100%}
+.status i{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.lede{margin:0;font-size:18px;color:#e6edfb;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:0 18px;border-radius:7px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid currentColor;color:inherit;background:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.row:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn.w{background:#fff;color:var(--deep);border-color:#fff}
+.btn.w:hover{background:#ffd9df;border-color:#ffd9df}
+.btn.o{color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.o:hover{background:rgba(255,255,255,.12)}
+.ledger{background:var(--card);color:var(--ink);border-radius:14px;padding:22px 22px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.ledger h2{font-size:26px;margin-bottom:2px}
+.ledger>p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.rows{position:relative;display:flex;flex-direction:column;gap:6px;background-image:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px var(--yr))}
+.row{position:relative;height:44px;cursor:pointer;transition:opacity .25s;border-radius:4px}
+.rows.focus .row:not(.hl){opacity:.28}
+.row.hl .t{font-weight:600}
+.row .b{position:absolute;top:4px;height:16px;border-radius:3px;background:var(--bar);transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d) * 110ms + 300ms)}
+.row.deg .b{background:var(--bar2)}
+.row.now .b{background:var(--red)}
+.row.now .b::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--red);animation:pulse 2.2s ease-out 1.6s infinite}
+.row .t{position:absolute;top:22px;font-size:13px;line-height:1.3;white-space:nowrap}
+.row .t i{font-style:normal;color:var(--mute)}
+.axis{position:relative;height:22px;border-top:1px solid var(--ink);margin-top:6px}
+.axis span{position:absolute;top:4px;font-size:13px;transform:translateX(-50%);color:var(--mute);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.figs{position:relative;z-index:2;margin:calc(-1 * clamp(64px,7vw,90px)) auto 0;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 max(5vw,16px);box-sizing:content-box}
+.figs>div{background:var(--card);border-radius:12px;padding:22px 22px 20px;box-shadow:var(--shadow);position:relative}
+.figs>div::before{content:"";position:absolute;left:22px;top:0;width:40px;height:4px;border-radius:0 0 3px 3px;background:var(--blue)}
+.figs>div:nth-child(3)::before{background:var(--gold)}
+.num{font-size:clamp(36px,4vw,50px);color:var(--blue);font-weight:700}
+.figs p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hl3>div{background:var(--panel);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+svg.x{width:40px;height:40px;flex:none;overflow:visible}
+.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;flex:none;background:linear-gradient(180deg,light-dark(#ffffff,#222b3e),light-dark(#edf1f8,#171d2b));border:1px solid var(--rule);box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.07)),0 6px 16px light-dark(rgba(18,48,106,.13),rgba(0,0,0,.45))}
+.line svg.x{width:34px;height:34px}
+.hl3 p{margin:0;color:var(--mute)}
+.cycle{position:relative}
+.cycle section{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:24px;position:relative}
+.cycle section::after{content:"";position:absolute;top:44px;right:-21px;width:22px;border-top:2px dashed var(--rule)}
+.cycle section:last-child::after{display:none}
+.cycle .hd{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.cycle h3{margin:0}
+.cycle h3 small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:4px}
+.cycle ul{margin:0;padding:0;list-style:none}
+.cycle li{padding:7px 0 7px 22px;border-top:1px solid var(--rule);position:relative;font-size:15px}
+.cycle li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.cycle section:nth-child(2) li::before{background:color-mix(in srgb,var(--blue) 50%,var(--red))}
+.cycle section:nth-child(3) li::before{background:var(--red)}
+.tint{background:var(--panel)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.skills>div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:10px;padding:18px;border:1px solid var(--rule);transition:border-color .2s,transform .2s}
+.skills>div:hover{border-color:var(--gold)}
+.skills b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.skills span{display:block;font-size:14px;color:var(--mute);margin-top:3px;line-height:1.4}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule);margin-left:8px}
+.tl li{position:relative;padding:0 0 22px 26px;transition:background .25s;border-radius:6px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--bar)}
+.tl li:first-child::before{border-color:var(--red);background:var(--red)}
+.tl .when{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl h3{font-size:21px;margin:2px 0 2px}
+.tl .org{font-weight:500;color:var(--blue)}
+.tl p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.hlx{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.edu{display:flex;flex-direction:column;gap:12px}
+.edu>div{display:flex;gap:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px;transition:background .25s}
+.edu b{display:block;font-weight:600;line-height:1.35}
+.edu span{display:block;font-size:14px;color:var(--mute)}
+.yr{font:600 13px Inter,sans-serif;color:var(--blue);white-space:nowrap}
+.tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tr section{border-top:3px solid var(--blue);padding-top:14px}
+.tr section:nth-child(2){border-color:var(--red)}
+.tr section:nth-child(3){border-color:var(--gold)}
+.tr section:nth-child(4){border-color:var(--bar2)}
+.tr h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tr h3 em{font:500 13px Inter,sans-serif;color:var(--mute);font-style:normal}
+.tr dl{margin:0}
+.tr dt{font-weight:500;line-height:1.35;margin-top:12px;font-size:15px}
+.tr dd{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.awards{background:var(--deep);color:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}
+.awards .sub{color:#cfdbf5}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.medals>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.medals svg{width:84px;height:84px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.medals .y{font:700 34px 'Cormorant Garamond',serif;line-height:1}
+.medals p{margin:0;color:#cfdbf5;font-size:15px}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.about section{background:var(--panel);border-radius:12px;padding:24px}
+.lang{display:grid;gap:12px;margin-top:8px}
+.lang b{display:flex;justify-content:space-between;font-weight:600}
+.lang b em{font:400 14px Inter,sans-serif;color:var(--mute);font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:5px 13px;font-size:14px}
+.contact{background:var(--deep);color:#fff;border-top:6px double #ff6b7f}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(34px,4.4vw,52px)}
+.contact .sub{color:#cfdbf5;margin:12px 0 0}
+.lines{display:grid;gap:12px}
+.line{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;flex-wrap:wrap}
+.line div{flex:1}
+.line small{display:block;color:#b9cdf5;font-size:13px}
+.line strong{font-weight:500;overflow-wrap:anywhere}
+.line .btn{min-height:40px;padding:0 14px;font-size:14px}
+.foot{font-size:13px;color:#b9cdf5;margin-top:28px;grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.cover .wrap{position:relative;z-index:1}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(640px 420px at var(--gx,78%) var(--gy,22%),rgba(120,160,245,.30),transparent 62%),radial-gradient(520px 420px at 8% 92%,rgba(255,107,127,.16),transparent 60%),radial-gradient(420px 300px at 55% 110%,rgba(201,151,28,.18),transparent 60%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,2%,0)}}
+.role{min-height:1.6em}
+.role span{display:inline-block;transition:opacity .45s,transform .45s,filter .45s}
+.role span.out{opacity:0;transform:translateY(10px);filter:blur(3px)}
+.role::before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
+#nav{transition:box-shadow .3s,background .3s}
+#nav.sc{box-shadow:0 8px 24px rgba(5,15,40,.28)}
+#prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#c9971c,#ffe08a)}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:20px;z-index:10;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;border:1px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#totop:hover{background:var(--gold)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 90ms),transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.in.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s ease-out,opacity .9s,border-color .3s,box-shadow .3s}
+.js .tilt{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--gold) var(--sh,0%),transparent),transparent 65%)}
+.tilt:hover{--ty:-4px;box-shadow:0 18px 40px light-dark(rgba(18,48,106,.14),rgba(0,0,0,.5))}
+.medals>div{position:relative;overflow:hidden}
+.medals>div::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:sheen 8s ease-in-out infinite;pointer-events:none}
+.medals>div:nth-child(2)::after{animation-delay:1.2s}.medals>div:nth-child(3)::after{animation-delay:2.4s}
+@keyframes sheen{0%,72%{left:-60%}100%{left:130%}}
+.medals svg{transform-origin:50% 0}
+.medals>div:hover svg{animation:swing 1.3s ease-in-out}
+@keyframes swing{0%{rotate:0deg}20%{rotate:9deg}45%{rotate:-6deg}70%{rotate:3deg}100%{rotate:0deg}}
+.ic svg.x{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tilt:hover .ic svg.x,.cycle section:hover .ic svg.x{transform:scale(1.12) rotate(-4deg)}
+.tl li h3{transition:color .3s}
+.tl li:hover h3{color:var(--blue)}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:1000px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.tr{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}.grid3,.medals,.about{grid-template-columns:minmax(0,1fr)}.cycle section::after{display:none}nav a:not(.cv){display:none}}
+@media(max-width:600px){.cover::before{display:none}.who{flex-direction:column;align-items:flex-start}.skills,.tr{grid-template-columns:minmax(0,1fr)}.figs{gap:10px}.figs>div{padding:16px}.row{height:auto;padding:22px 0 4px}.row .t{position:static;white-space:normal}.ledger{padding:18px 14px 12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c9bf5"/><stop offset="1" stop-color="#1c4396"/></linearGradient>
+  <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a9a"/><stop offset="1" stop-color="#b50f2a"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#e8b93f"/><stop offset="1" stop-color="#a06e08"/></linearGradient>
+  <linearGradient id="gSv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c6cfdc"/><stop offset="1" stop-color="#7d899c"/></linearGradient>
+  <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde5f1"/></linearGradient>
+  <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40598c"/><stop offset="1" stop-color="#132345"/></linearGradient>
+  <linearGradient id="gE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62d692"/><stop offset="1" stop-color="#13793a"/></linearGradient>
+  <linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#97a3b6"/></linearGradient>
+  <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d6b6"/><stop offset="1" stop-color="#dca279"/></linearGradient>
+  <radialGradient id="gSun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffc83a"/><stop offset="1" stop-color="#ee8a0c"/></radialGradient>
+ </defs>
+ <symbol id="docl" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+ <symbol id="sun" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="13" ry="2" fill="#0b1d42" opacity=".16"/><g fill="url(#gG)"><rect x="22" y="1" width="4" height="9" rx="2"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(45 24 23)"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(90 24 23)"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(135 24 23)"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(180 24 23)"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(225 24 23)"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(270 24 23)"/><rect x="22" y="1" width="4" height="9" rx="2" transform="rotate(315 24 23)"/></g><circle cx="24" cy="23" r="11" fill="url(#gSun)"/><circle cx="24" cy="23" r="11" fill="none" stroke="#c46f00" stroke-opacity=".35"/><ellipse cx="20" cy="18.5" rx="4" ry="2.4" fill="#fff" opacity=".65"/></symbol>
+ <symbol id="cal" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="16" ry="2" fill="#0b1d42" opacity=".16"/><rect x="6" y="9" width="36" height="33" rx="5" fill="url(#gP)" stroke="#c3cee0"/><path d="M6 14a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v5H6z" fill="url(#gR)"/><path d="M8 11h32" stroke="#fff" stroke-opacity=".35"/><rect x="14" y="5" width="4" height="9" rx="2" fill="url(#gM)" stroke="#7d899c" stroke-width=".6"/><rect x="30" y="5" width="4" height="9" rx="2" fill="url(#gM)" stroke="#7d899c" stroke-width=".6"/><g fill="#a9bde3"><rect x="11" y="23" width="5" height="4" rx="1"/><rect x="18.5" y="23" width="5" height="4" rx="1"/><rect x="26" y="23" width="5" height="4" rx="1"/><rect x="33.5" y="23" width="5" height="4" rx="1"/><rect x="11" y="29.5" width="5" height="4" rx="1"/><rect x="18.5" y="29.5" width="5" height="4" rx="1"/><rect x="33.5" y="29.5" width="5" height="4" rx="1"/><rect x="11" y="36" width="5" height="3" rx="1"/><rect x="18.5" y="36" width="5" height="3" rx="1"/></g><circle cx="28.5" cy="31.5" r="4.2" fill="url(#gR)"/><path d="M26.6 31.6l1.4 1.4 2.6-2.8" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="book" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="15" ry="2" fill="#0b1d42" opacity=".16"/><path d="M11 9h26a3 3 0 0 1 3 3v30H14a3 3 0 0 1-3-3z" fill="url(#gP)" stroke="#c3cee0"/><path d="M14 40h25M14 38h25" stroke="#c3cee0" stroke-width=".8"/><path d="M8 5h26a3 3 0 0 1 3 3v29H11a3 3 0 0 1-3-3z" fill="url(#gB)"/><rect x="8" y="5" width="4.5" height="32" rx="2" fill="#0f2a63" opacity=".45"/><rect x="17" y="12" width="14" height="8" rx="1.5" fill="url(#gG)"/><path d="M19.5 15h9M19.5 17.3h6" stroke="#7a5306" stroke-width=".9" stroke-linecap="round"/><path d="M13 6h17L21 36h-8z" fill="#fff" opacity=".09"/><path d="M28 35v10l2.5-2.2L33 45V35z" fill="url(#gR)"/></symbol>
+ <symbol id="chart" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="16" ry="2" fill="#0b1d42" opacity=".16"/><rect x="5" y="5" width="38" height="36" rx="5" fill="url(#gP)" stroke="#c3cee0"/><path d="M10 36h28" stroke="#97a3b6" stroke-width="1.2"/><rect x="11" y="27" width="6" height="9" rx="1.4" fill="url(#gB)"/><rect x="20" y="21" width="6" height="15" rx="1.4" fill="url(#gB)"/><rect x="29" y="15" width="6" height="21" rx="1.4" fill="url(#gB)"/><path d="M11.5 24L21 17l8 3 8.5-9.5" fill="none" stroke="#c4122f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#c4122f" stroke-width="1.6"><circle cx="11.5" cy="24" r="2"/><circle cx="21" cy="17" r="2"/><circle cx="29" cy="20" r="2"/><circle cx="37.5" cy="10.5" r="2"/></g></symbol>
+ <symbol id="tax" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="14" ry="1.8" fill="#0b1d42" opacity=".16"/><path d="M10 3h28v40l-3.5-2.5-3.5 2.5-3.5-2.5-3.5 2.5-3.5-2.5-3.5 2.5-3.5-2.5L10 43z" fill="url(#gP)" stroke="#c3cee0" stroke-linejoin="round"/><g stroke="#a9bde3" stroke-width="2" stroke-linecap="round"><path d="M15 10h18M15 15h12M15 20h15"/></g><path d="M15 25h7" stroke="#1f4ea3" stroke-width="2" stroke-linecap="round"/><circle cx="31" cy="31" r="8" fill="url(#gR)"/><circle cx="31" cy="31" r="6.3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="1.5 1.5"/><circle cx="28.6" cy="28.6" r="1.6" fill="#fff"/><circle cx="33.4" cy="33.4" r="1.6" fill="#fff"/><path d="M34 28l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="pay" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="17" ry="2" fill="#0b1d42" opacity=".16"/><g transform="rotate(-9 20 20)"><rect x="3" y="10" width="32" height="20" rx="3" fill="url(#gE)"/><rect x="6" y="13" width="26" height="14" rx="2" fill="none" stroke="#d1fae5" stroke-opacity=".6"/><circle cx="19" cy="20" r="4.6" fill="#d1fae5" opacity=".8"/><path d="M19 17.5v5M17.6 18.6h2.4a1.1 1.1 0 0 1 0 2.2h-1.9a1.1 1.1 0 0 0 0 2.2h2.4" stroke="#13793a" stroke-width="1" fill="none" stroke-linecap="round"/></g><g><path d="M26 37v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4z" fill="#a06e08"/><ellipse cx="34" cy="37" rx="8" ry="3" fill="url(#gG)"/><path d="M26 32v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4z" fill="#b5820e"/><ellipse cx="34" cy="32" rx="8" ry="3" fill="url(#gG)"/><path d="M26 27v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4z" fill="#c38f17"/><ellipse cx="34" cy="27" rx="8" ry="3" fill="url(#gG)"/><ellipse cx="34" cy="27" rx="5" ry="1.7" fill="none" stroke="#fff3c4" stroke-opacity=".8"/></g></symbol>
+ <symbol id="target" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="14" ry="1.8" fill="#0b1d42" opacity=".16"/><circle cx="22" cy="25" r="17" fill="url(#gR)"/><circle cx="22" cy="25" r="12.5" fill="url(#gP)"/><circle cx="22" cy="25" r="8.5" fill="url(#gR)"/><circle cx="22" cy="25" r="4.5" fill="url(#gP)"/><circle cx="22" cy="25" r="2" fill="#b50f2a"/><ellipse cx="15" cy="16" rx="5" ry="2.5" fill="#fff" opacity=".3" transform="rotate(-35 15 16)"/><path d="M22 25L39 8" stroke="url(#gN)" stroke-width="2.6" stroke-linecap="round"/><path d="M37 4.5l2 3.5 3.5 2-4.5 1.5-1.8-1.8z" fill="url(#gB)"/><path d="M37 4.5l-1 5 3 3 5-1z" fill="url(#gB)" opacity=".85"/></symbol>
+ <symbol id="shield" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="12" ry="1.8" fill="#0b1d42" opacity=".16"/><path d="M24 2l18 6.5v11.5c0 11.5-7.8 19.5-18 23.5C13.8 39.5 6 31.5 6 20V8.5z" fill="url(#gB)"/><path d="M24 5.5l15 5.4V20c0 9.6-6.4 16.4-15 20-8.6-3.6-15-10.4-15-20v-9.1z" fill="none" stroke="#fff" stroke-opacity=".45"/><path d="M24 2v41.5C13.8 39.5 6 31.5 6 20V8.5z" fill="#fff" opacity=".12"/><path d="M15.5 22.5l6 6 11-12" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="bank" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="18" ry="1.8" fill="#0b1d42" opacity=".16"/><path d="M24 3L4 13.5V17h40v-3.5z" fill="url(#gB)"/><path d="M24 3L4 13.5h40z" fill="#fff" opacity=".12"/><circle cx="24" cy="11" r="2.4" fill="url(#gG)"/><rect x="6" y="17" width="36" height="3.5" rx="1" fill="url(#gM)"/><g fill="url(#gP)" stroke="#b5c1d4" stroke-width=".7"><rect x="9" y="20.5" width="5" height="16"/><rect x="17.5" y="20.5" width="5" height="16"/><rect x="25.5" y="20.5" width="5" height="16"/><rect x="34" y="20.5" width="5" height="16"/></g><rect x="6" y="36.5" width="36" height="3" rx="1" fill="url(#gM)"/><rect x="3.5" y="39.5" width="41" height="3.5" rx="1" fill="url(#gM)" stroke="#97a3b6" stroke-width=".6"/></symbol>
+ <symbol id="team" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="18" ry="2" fill="#0b1d42" opacity=".16"/><circle cx="32" cy="13" r="6" fill="url(#gK)"/><path d="M26 12a6 6 0 0 1 12 0c-2.5-2.2-8-2.6-12 0z" fill="#2b1d16"/><path d="M21 40c0-8 5-13.5 11-13.5S43 32 43 40z" fill="url(#gR)"/><circle cx="18" cy="17" r="7" fill="url(#gK)"/><path d="M11 16a7 7 0 0 1 14 0c-2.8-2.6-9.6-3-14 0z" fill="#1d130e"/><path d="M11 17.5c0 3 1 4.6 1.5 5.5" stroke="#1d130e" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M4 43c0-9.5 6-15 14-15s14 5.5 14 15z" fill="url(#gB)"/><path d="M15 28.5l3 4 3-4" fill="#fff"/></symbol>
+ <symbol id="sheet" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="16" ry="2" fill="#0b1d42" opacity=".16"/><rect x="6" y="4" width="36" height="38" rx="4" fill="url(#gP)" stroke="#c3cee0"/><path d="M6 8a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v5H6z" fill="url(#gE)"/><g stroke="#c3cee0"><path d="M6 20h36M6 27h36M6 34h36M16 13v29M29 13v29"/></g><rect x="16" y="20" width="13" height="7" fill="#c9f7da" stroke="#16a34a" stroke-width="1.4"/><g fill="#a9bde3"><rect x="8.5" y="22.5" width="5" height="2" rx="1"/><rect x="8.5" y="29.5" width="5" height="2" rx="1"/><rect x="19" y="29.5" width="7" height="2" rx="1"/><rect x="32" y="22.5" width="7" height="2" rx="1"/><rect x="32" y="29.5" width="5" height="2" rx="1"/><rect x="8.5" y="36.5" width="5" height="2" rx="1"/><rect x="19" y="36.5" width="7" height="2" rx="1"/></g><rect x="19" y="22.5" width="7" height="2" rx="1" fill="#13793a"/><path d="M10 8.5h8" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></symbol>
+ <symbol id="up" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="17" ry="2" fill="#0b1d42" opacity=".16"/><rect x="6" y="31" width="9" height="12" rx="2" fill="url(#gB)"/><rect x="18" y="24" width="9" height="19" rx="2" fill="url(#gB)"/><rect x="30" y="16" width="9" height="27" rx="2" fill="url(#gB)"/><g fill="#fff" opacity=".22"><rect x="7.5" y="32" width="2" height="10" rx="1"/><rect x="19.5" y="25" width="2" height="17" rx="1"/><rect x="31.5" y="17" width="2" height="25" rx="1"/></g><path d="M5 25l11-10 7 5 14-13" fill="none" stroke="#13793a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 25l11-10 7 5 14-13" fill="none" stroke="#3fcf7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.5 4.5L43 3l-1.5 11.5z" fill="url(#gE)"/></symbol>
+ <symbol id="cap" viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="14" ry="2" fill="#0b1d42" opacity=".16"/><path d="M12 21v10c0 3.3 5.4 6.5 12 6.5s12-3.2 12-6.5V21l-12 5z" fill="url(#gN)"/><path d="M12 30.5c2 2.6 6.6 4.2 12 4.2s10-1.6 12-4.2" stroke="#fff" stroke-opacity=".15" fill="none"/><path d="M24 7L2 16.5 24 26l22-9.5z" fill="url(#gN)"/><path d="M24 7L2 16.5 24 26z" fill="#fff" opacity=".12"/><path d="M24 16.5l15 2.4V31" stroke="url(#gG)" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="24" cy="16.5" r="1.9" fill="url(#gG)"/><path d="M37 30h4l1.3 8h-6.6z" fill="url(#gG)"/></symbol>
+ <symbol id="medal" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="11" ry="1.8" fill="#0b1d42" opacity=".16"/><path d="M13 2h8l6 15h-8z" fill="url(#gR)"/><path d="M35 2h-8l-6 15h8z" fill="#8f0c22"/><path d="M16 2h2.5l6 15H22z" fill="#fff" opacity=".35"/><circle cx="24" cy="30" r="13" fill="url(#gG)"/><circle cx="24" cy="30" r="13" fill="none" stroke="#7a5306" stroke-opacity=".35"/><circle cx="24" cy="30" r="9.5" fill="none" stroke="#fff3c4" stroke-width="1.3"/><path d="M24 23.5l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff6d6"/><ellipse cx="18.5" cy="24.5" rx="4" ry="2.2" fill="#fff" opacity=".5" transform="rotate(-35 18.5 24.5)"/></symbol>
+ <symbol id="phone" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="11" ry="1.6" fill="#000" opacity=".2"/><rect x="13" y="2" width="22" height="42" rx="4.5" fill="#1f2633"/><rect x="13" y="2" width="22" height="42" rx="4.5" fill="none" stroke="#5b6476"/><rect x="15.5" y="6.5" width="17" height="31" rx="1.6" fill="url(#gB)"/><path d="M15.5 6.5h17L15.5 26z" fill="#fff" opacity=".18"/><rect x="21" y="3.8" width="6" height="1.2" rx=".6" fill="#4b5563"/><circle cx="24" cy="40.8" r="1.4" fill="#4b5563"/><path d="M20 19.5a1 1 0 0 1 1-1h1.3l1 2.5-1 .7a5.5 5.5 0 0 0 2.9 2.9l.7-1 2.5 1v1.3a1 1 0 0 1-1 1 8.4 8.4 0 0 1-8.4-8.4z" fill="#fff"/></symbol>
+ <symbol id="mail" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="17" ry="1.8" fill="#000" opacity=".2"/><rect x="4" y="10" width="40" height="30" rx="3" fill="url(#gP)" stroke="#c3cee0"/><path d="M5 39l15-13M43 39L28 26" stroke="#c3cee0" stroke-width="1.2"/><path d="M4.5 12L24 28 43.5 12v-.5a1.5 1.5 0 0 0-1.5-1.5H6a1.5 1.5 0 0 0-1.5 1.5z" fill="#eef2f8" stroke="#c3cee0"/><circle cx="24" cy="27" r="4.2" fill="url(#gR)"/><circle cx="24" cy="27" r="2.6" fill="none" stroke="#fff" stroke-opacity=".5"/></symbol>
+ <symbol id="pin" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="8" ry="2" fill="#000" opacity=".25"/><path d="M24 44s-14-13.5-14-25a14 14 0 0 1 28 0c0 11.5-14 25-14 25z" fill="url(#gR)"/><circle cx="24" cy="19" r="5.2" fill="#fff"/><ellipse cx="17.5" cy="12" rx="3" ry="5" fill="#fff" opacity=".3" transform="rotate(30 17.5 12)"/></symbol>
+</svg>
+
+<nav id="nav"><i id="prog"></i><div class="wrap"><b>Uy Monyroth</b><a href="#career">Career</a><a href="#work">What I do</a><a href="#experience">Experience</a><a href="#training">Training</a><a href="#awards">Awards</a><a href="cover-letter.html">Cover letter</a><a class="cv" href="cv.html">Full CV</a></div></nav>
+
+<header class="band cover"><div class="wrap hero">
+  <div class="me">
+    <div class="who">
+      <img class="photo" src="photo.png" alt="Portrait of Uy Monyroth">
+      <div><h1>Uy Monyroth</h1><div class="role"><span id="rot">Accounting Manager</span></div></div>
+    </div>
+    <span class="status"><i></i>Open to Accounting Manager roles in Phnom Penh</span>
+    <p class="lede">I keep the books accurate, the tax filings on time and the Board informed. For over twelve years in Cambodian schools and trading companies, I have run the full accounting cycle, from daily cash control to payroll, NSSF, external audit and annual reporting.</p>
+    <div class="cta"><a class="btn w" href="cv.html"><svg class="i"><use href="#docl"/></svg>View full CV</a><a class="btn o" href="cover-letter.html">Cover letter</a><a class="btn o" href="#contact">Contact me</a></div>
+  </div>
+  <div class="ledger" id="career">
+    <h2>Career ledger</h2>
+    <p>Every role and degree on one time scale. Point at a role to light it up; click to read more.</p>
+    <div class="rows" id="rows"></div>
+    <div class="axis" id="axis"></div>
+    <div class="key"><span><i style="background:var(--red)"></i>Current role</span><span><i style="background:var(--bar)"></i>Past roles</span><span><i style="background:var(--bar2)"></i>Degrees</span></div>
+  </div>
+</div></header>
+
+<div class="figs">
+  <div><div class="num" id="yrs">12+</div><p>years in accounting and finance</p></div>
+  <div><div class="num">5</div><p>roles, from assistant accountant to manager</p></div>
+  <div><div class="num">2</div><p>Gold Awards for commitment, 2023 and 2024</p></div>
+  <div><div class="num" id="ntr">13</div><p>professional training courses</p></div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Career highlights</h2>
+  <p class="sub">A steady climb built on trust, accuracy and continuous learning.</p>
+  <div class="grid3 hl3">
+    <div><span class="ic"><svg class="x"><use href="#up"/></svg></span><h3>Promoted within a year</h3><p>Rose from Accounting Executive to Administrative and Finance Supervisor at Learning Jungle International School, and led there for six years.</p></div>
+    <div><span class="ic"><svg class="x"><use href="#medal"/></svg></span><h3>Gold Award, twice in a row</h3><p>Recognised by Westview Cambodian International School for outstanding commitment and loyalty in 2023 and 2024.</p></div>
+    <div><span class="ic"><svg class="x"><use href="#cap"/></svg></span><h3>Studied while leading</h3><p>Earned a Master’s in Auditing and Accounting at Norton University while supervising finance and administration full time.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="work"><div class="wrap">
+  <h2>The accounting cycle I run</h2>
+  <p class="sub">As Accounting Manager at Westview Cambodian International School, I lead the accounting team and own reporting to the school director and the Board of Directors.</p>
+  <div class="grid3 cycle">
+    <section><div class="hd"><span class="ic"><svg class="x"><use href="#sun"/></svg></span><h3>Every day<small>Records and cash control</small></h3></div><ul>
+      <li>Manage the approved budget against actual expenses</li>
+      <li>Supervise daily revenue and expense records</li>
+      <li>Supervise cash deposits and withdrawals; control petty cash</li>
+      <li>Train and direct the team on internal standards and tax compliance</li>
+      <li>Check school fee calculations and reconcile bank deposits with the school system</li>
+      <li>Supervise payments to suppliers and contractors</li>
+    </ul></section>
+    <section><div class="hd"><span class="ic"><svg class="x"><use href="#cal"/></svg></span><h3>Every month<small>Closing, payroll and compliance</small></h3></div><ul>
+      <li>Oversee month-end closing and approve bank reconciliations</li>
+      <li>Prepare, review and process payroll and NSSF on schedule</li>
+      <li>Confirm cash on hand and at bank with full support</li>
+      <li>File monthly tax with the tax advisor; liaise with the accounting firm</li>
+      <li>Analyse the monthly accounts and present them to the Board</li>
+      <li>Handle LACMS and FWCMS updates, staff workbooks and work permits</li>
+    </ul></section>
+    <section><div class="hd"><span class="ic"><svg class="x"><use href="#book"/></svg></span><h3>Every year<small>Audit, annual reports and budget</small></h3></div><ul>
+      <li>Prepare the annual P&amp;L, balance sheet and Tax on Profit declaration</li>
+      <li>Support external auditors and implement their recommendations</li>
+      <li>Prepare annual reports for the Ministry of Commerce and ACAR</li>
+      <li>Build the budget and cash-flow forecast for Board approval</li>
+      <li>Review accounting procedures for transparency and compliance</li>
+      <li>Prepare letters to GDT, MOC and ACAR; manage the foreigner quota</li>
+    </ul></section>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Areas of expertise</h2>
+  <p class="sub">The skills behind every closing, filing and Board report.</p>
+  <div class="skills">
+    <div><span class="ic"><svg class="x"><use href="#chart"/></svg></span><p style="margin:0"><b>Financial reporting</b><span>Monthly and annual analysis presented to the Board</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#tax"/></svg></span><p style="margin:0"><b>Cambodian tax compliance</b><span>Monthly tax, Tax on Profit, GDT correspondence</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#pay"/></svg></span><p style="margin:0"><b>Payroll and NSSF</b><span>Prepared, reviewed and paid on schedule</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#target"/></svg></span><p style="margin:0"><b>Budget and cash flow</b><span>Forecasts built with leadership for approval</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#shield"/></svg></span><p style="margin:0"><b>Audit and internal control</b><span>Audit-ready records and auditor liaison</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#bank"/></svg></span><p style="margin:0"><b>Cash and bank</b><span>Reconciliations, deposits and petty cash</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#team"/></svg></span><p style="margin:0"><b>Team leadership</b><span>Training and directing the accounting team</span></p></div>
+    <div><span class="ic"><svg class="x"><use href="#sheet"/></svg></span><p style="margin:0"><b>QuickBooks and Excel</b><span>Advanced Excel 2019, QuickBooks Pro</span></p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="experience"><div class="wrap two">
+  <div><h2>Experience</h2><p class="sub">Five roles across education, trade and shipping.</p><ul class="tl" id="exp"></ul></div>
+  <div id="education"><h2>Education</h2><p class="sub">Finance and banking, then a Master’s in audit.</p><div class="edu" id="edu"></div></div>
+</div></section>
+
+<section class="band" id="training"><div class="wrap">
+  <h2>Always learning</h2>
+  <p class="sub">Thirteen courses in accounting, software, languages and administration, including a youth exchange programme in Kagoshima, Japan.</p>
+  <div class="tr" id="tr"></div>
+</div></section>
+
+<section class="band awards" id="awards"><div class="wrap">
+  <h2>Awards and recognition</h2>
+  <p class="sub">Recognised for commitment as a professional, and for creativity from an early age.</p>
+  <div class="medals" id="medals"></div>
+</div></section>
+
+<section class="band"><div class="wrap about">
+  <section><h3>Languages</h3><div class="lang">
+    <div><b>Khmer <em>Native</em></b></div>
+    <div><b>English <em>Good</em></b><span style="font-size:14px;color:var(--mute)">Reading, writing, listening and speaking</span></div>
+    <div><b>Japanese <em>Studied</em></b><span style="font-size:14px;color:var(--mute)">Cambodia Japanese Center, 2012 to 2015</span></div>
+  </div></section>
+  <section><h3>How I work</h3><div class="chips"><span>Honest</span><span>Hard-working</span><span>Flexible</span><span>Team player</span><span>Detail-focused</span><span>Deadline-driven</span></div></section>
+  <section><h3>Outside work</h3><div class="chips"><span>Environmental issues</span><span>Children</span><span>Sports</span><span>Culture</span><span>Reading</span></div></section>
+</div></section>
+
+<a id="totop" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<footer class="band contact" id="contact"><div class="wrap">
+  <div><h2>Let’s work together</h2><p class="sub">I am ready to bring accurate, compliant and well-reported finances to your organisation. References are available on request.</p>
+    <div class="cta" style="margin-top:22px"><a class="btn w" href="cv.html">View full CV</a><a class="btn o" href="cover-letter.html">Read my cover letter</a></div></div>
+  <div class="lines">
+    <div class="line"><svg class="x"><use href="#phone"/></svg><div><small>Phone</small><strong>(+855) 17 690 122</strong></div><button class="btn o" data-copy="+85517690122" type="button">Copy</button></div>
+    <div class="line"><svg class="x"><use href="#mail"/></svg><div><small>Email</small><strong>uymonyroth003@gmail.com</strong></div><button class="btn o" data-copy="uymonyroth003@gmail.com" type="button">Copy</button></div>
+    <div class="line"><svg class="x"><use href="#pin"/></svg><div><small>Location</small><strong>Phnom Penh, Cambodia</strong></div></div>
+  </div>
+  <p class="foot">© <span id="yr">2026</span> Uy Monyroth</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date(),nowY=now.getFullYear()+now.getMonth()/12;
+const T0=2011,T1=Math.max(2027,Math.ceil(nowY));
+const exp=[
+ {k:"x0",w:"Mar 2022 – present",t:"Accounting Manager",o:"Westview Cambodian International School",d:"Lead the accounting team and own budget, payroll, tax compliance, external audit and Board reporting.",a:2022.17,b:nowY,c:"now",n:"Accounting Manager",s:"Westview Cambodian Int’l School"},
+ {k:"x1",w:"Jan 2016 – Feb 2022",t:"Administrative and Finance Supervisor",o:"Learning Jungle International School",d:"Supervised the school’s administration and finance for six years after an early promotion.",a:2016,b:2022.08,n:"Admin & Finance Supervisor",s:"Learning Jungle Int’l School"},
+ {k:"x2",w:"Feb 2015 – Dec 2015",t:"Accounting Executive",o:"Learning Jungle International School",d:"Kept the school’s day-to-day accounting records.",a:2015.08,b:2016,n:"Accounting Executive",s:"Learning Jungle"},
+ {k:"x3",w:"Jun 2014 – Feb 2015",t:"Accountant",o:"Akphiwath Sambath Baitang Import & Export Co., Ltd",d:"Accountant for an import and export trading company.",a:2014.42,b:2015.08,n:"Accountant",s:"Akphiwath Sambath Baitang"},
+ {k:"x4",w:"Jan 2014 – Apr 2014",t:"Assistant Accountant",o:"Penanshin Shipping (Cambodia) Co., Ltd",d:"First accounting role, supporting a shipping company’s accounts.",a:2014,b:2014.33,n:"Assistant Accountant",s:"Penanshin Shipping"}];
+const edu=[
+ {k:"u0",w:"2017 – 2020",t:"Master’s Degree in Auditing and Accounting",o:"Norton University",a:2017,b:2020,n:"Master’s, Auditing & Accounting",s:"Norton University"},
+ {k:"u1",w:"2011 – 2015",t:"Bachelor’s Degree in Finance and Banking",o:"National University of Management (NUM)",a:2011,b:2015,n:"BA Finance & Banking",s:"NUM"},
+ {k:"u2",w:"2011 – 2012",t:"Certificate of Foundation Year",o:"National University of Management (NUM)"},
+ {k:"u3",w:"2008 – 2011",t:"High School Diploma",o:"Hun Sen Bunrany Wat Phnom High School"}];
+const rows=[edu[1],exp[4],exp[3],exp[2],exp[1],edu[0],exp[0]];
+const pc=y=>(y-T0)/(T1-T0)*100;
+const R=$('rows');
+R.style.setProperty('--yr',(100/(T1-T0))+'%');
+R.innerHTML=rows.map((r,i)=>{const l=pc(r.a),w=Math.max(pc(r.b)-l,1.2),right=l>55,cls=r.c||(r.k[0]==='u'?'deg':'');
+ const pos=right?`right:${100-l-w}%;text-align:right`:`left:${l}%`;
+ return `<div class="row ${cls}" tabindex="0" role="button" aria-label="${esc(r.t)}" data-e="${r.k}" style="--d:${i}"><div class="b" style="left:${l}%;width:${w}%"></div><div class="t" style="${pos}">${esc(r.n)} <i>· ${esc(r.s)}</i></div></div>`}).join('');
+const A=$('axis');const yrs=[];for(let y=T0;y<=T1;y+=2)yrs.push(y);
+const drawAxis=()=>{const nar=A.clientWidth<520;A.innerHTML=yrs.filter((y,i)=>!nar||i%2==0).map(y=>`<span style="left:${pc(y)}%">${nar?"’"+String(y).slice(2):y}</span>`).join('')};
+const axisRO=new ResizeObserver(drawAxis);axisRO.observe(A);
+$('exp').innerHTML=exp.map(e=>`<li data-e="${e.k}"><div class="when">${esc(e.w)}</div><h3>${esc(e.t)}</h3><div class="org">${esc(e.o)}</div><p>${esc(e.d)}</p></li>`).join('');
+$('edu').innerHTML=edu.map(e=>`<div data-e="${e.k}"><span class="ic"><svg class="x"><use href="#cap"/></svg></span><p style="margin:0"><span class="yr">${esc(e.w)}</span><b>${esc(e.t)}</b><span>${esc(e.o)}</span></p></div>`).join('');
+const tr=[
+ {h:"Accounting and tax",c:[["Practical Cambodian Taxation and Payroll Management","Education Development Institute · Oct 2017"],["Professional Accounting Training Course","Professional Account Training Center & Tax Agent · 2014"]]},
+ {h:"Software",c:[["Advanced Excel 2019","Institute of Finance and Accounting · 2022"],["QuickBooks","National University of Management · 2015"],["Advanced Excel Level I","International Computer Science Center · 2013"],["QuickBooks Pro","International Computer Science Center · 2013"],["Microsoft Word and Excel","Norman School · 2008"]]},
+ {h:"Languages",c:[["Japanese language","Cambodia Japanese Center · 2012 to 2015"],["Hemispheres 1 and 2 (Levels 7 and 8)","Sovannaphumi School · 2011 to 2012"],["English for Communication","Cambodia Young’s Future Institute · 2012"],["Intermediate English","Newton Thilay School · 2008 to 2010"]]},
+ {h:"Administration and exchange",c:[["Administrative Affairs and Secretary","Cambodia Young’s Future Institute · 2011"],["JENESYS youth exchange programme","Japan International Cooperation Center, Kagoshima · Dec 2010"]]}];
+$('tr').innerHTML=tr.map(g=>`<section><h3>${esc(g.h)}<em>${g.c.length}</em></h3><dl>${g.c.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl></section>`).join('');
+$('ntr').textContent=tr.reduce((s,g)=>s+g.c.length,0);
+const medal=g=>`<svg viewBox="0 0 64 64"><path d="M17 1h12l9 25H26z" fill="url(#gR)"/><path d="M47 1H35l-9 25h12z" fill="#8f0c22"/><path d="M21 1h3.5l9 25H30z" fill="#fff" opacity=".35"/><path d="M38 1h3l-9 25h-3z" fill="#fff" opacity=".12"/><rect x="24" y="22" width="16" height="6" rx="2" fill="url(#${g})"/><circle cx="32" cy="42" r="20" fill="url(#${g})"/><circle cx="32" cy="42" r="20" fill="none" stroke="#000" stroke-opacity=".18"/><circle cx="32" cy="42" r="15" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/><circle cx="32" cy="42" r="13.6" fill="none" stroke="#000" stroke-opacity=".12"/><path d="M32 32.5l3 6.1 6.7.9-4.9 4.6 1.2 6.6-6-3.2-6 3.2 1.2-6.6-4.9-4.6 6.7-.9z" fill="#fff" opacity=".9"/><path d="M32 32.5l3 6.1 6.7.9-4.9 4.6 1.2 6.6-6-3.2z" fill="#000" opacity=".08"/><ellipse cx="24" cy="33" rx="7" ry="3.6" fill="#fff" opacity=".45" transform="rotate(-35 24 33)"/></svg>`;
+const aw=[["2024","Gold Award for Outstanding Commitment and Loyalty","Westview Cambodian International School","gG"],["2023","Gold Award for Outstanding Commitment and Loyalty","Westview Cambodian International School","gG"],["2010","Award, Asian International Children’s Video and Film Festival","Inaugural festival in Cambodia, Cambodia-Japan Cooperation Center","gSv"]];
+$('medals').innerHTML=aw.map(a=>`<div>${medal(a[3])}<span class="y">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div>`).join('');
+const mark=(key,on)=>{R.classList.toggle('focus',on);document.querySelectorAll('[data-e]').forEach(el=>el.classList.toggle(el.classList.contains('row')?'hl':'hlx',on&&el.dataset.e===key));document.querySelectorAll('.row').forEach(el=>{if(!on||el.dataset.e!==key)el.classList.remove('hl')})};
+const go=k=>{const t=document.querySelector(`li[data-e="${k}"],#edu [data-e="${k}"]`);if(t)t.scrollIntoView({block:'center'})};
+document.querySelectorAll('[data-e]').forEach(el=>{const k=el.dataset.e;
+ el.addEventListener('mouseenter',()=>mark(k,true));el.addEventListener('mouseleave',()=>mark(k,false));
+ if(el.classList.contains('row')){el.addEventListener('focus',()=>mark(k,true));el.addEventListener('blur',()=>mark(k,false));el.addEventListener('click',()=>go(k));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(k)}})}});
+const navs=[...document.querySelectorAll('nav a[href^="#"]')];
+const navIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+navs.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)navIO.observe(s)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select to copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+$('yr').textContent=now.getFullYear();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=$('nav'),prog=$('prog'),totop=$('totop');
+const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight,y=scrollY;prog.style.setProperty('--p',m>0?Math.min(y/m,1):0);nav.classList.toggle('sc',y>10);totop.classList.toggle('show',y>innerHeight*.8)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+totop.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'})});
+if(!RM){
+ const roles=['Accounting Manager','Finance, Tax & Audit','Payroll & NSSF Specialist','Board Reporting & Budgets'];let ri=0;const rot=$('rot');
+ setInterval(()=>{rot.classList.add('out');setTimeout(()=>{ri=(ri+1)%roles.length;rot.textContent=roles[ri];rot.classList.remove('out')},450)},3000);
+ document.documentElement.classList.add('js');
+ const groups=['section h2','.sub','.figs>div','.hl3>div','.cycle section','.skills>div','.tl li','.edu>div','.tr section','.medals>div','.about section','.contact .line'];
+ groups.forEach(sel=>{const els=[...document.querySelectorAll(sel)].filter(el=>!el.closest('.cover'));els.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--i',i%4)})});
+ const revIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ document.querySelectorAll('.rv').forEach(el=>revIO.observe(el));
+ setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),50);
+ document.querySelectorAll('.hl3>div,.skills>div,.medals>div').forEach(el=>{
+  el.classList.add('tilt');
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');el.style.setProperty('--sh','22%')});
+  el.addEventListener('pointerleave',()=>{['--rx','--ry','--sh'].forEach(v=>el.style.removeProperty(v))})});
+ const cov=document.querySelector('.cover');
+ cov.addEventListener('pointermove',e=>{const r=cov.getBoundingClientRect();cov.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');cov.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+}
+
+$('yrs').textContent=Math.floor(nowY-2014)+'+';
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.figs .num').forEach(n=>{const m=n.textContent.match(/^(\d+)(.*)$/);if(!m)return;const to=+m[1],suf=m[2],t0=performance.now();
+  const step=t=>{const p=Math.min((t-t0)/1200,1);n.textContent=Math.round(to*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+}
+</script>
+</body>
+</html>
