@@ -88,7 +88,54 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
 .refl svg.i{width:20px;height:20px;margin-top:2px;color:#e9c766}
 .refl small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:#e9c766;margin-bottom:2px}
 .refl b{color:#fff}
-.docs{gap:16px}
+.lg{width:46px;height:46px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--rule);padding:3px;flex:none;box-shadow:0 2px 6px rgba(18,48,106,.08)}
+.tl li.hasl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px}
+.tl li.hasl .lg{grid-column:2;grid-row:1/span 4;align-self:start;margin-top:4px}
+.edu>div .lg{width:56px;height:56px;border-radius:14px}
+.cv-link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:500 13px Inter,sans-serif;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.cv-link:hover{text-decoration-color:currentColor}
+.cv-link svg{width:15px;height:15px}
+.medals .cv-link{color:#f3dc92}
+.tr dt .cv-link{margin:0 0 0 6px;vertical-align:1px}
+.cfil{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.cfil button{font:500 14px Inter,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cfil button[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cfil button em{font-style:normal;opacity:.65;margin-left:6px;font-size:12.5px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.cc{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--rule);color:inherit;cursor:zoom-in;font:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cc .th{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,light-dark(#eef2f9,#1a2233),light-dark(#dfe6f2,#121826));display:grid;place-items:center;overflow:hidden}
+.cc .th img.sc{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:86%;max-height:84%;box-shadow:0 6px 16px rgba(10,25,60,.22);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cc .th .lg{position:absolute;left:10px;top:10px;width:38px;height:38px;border-radius:9px}
+.cc .tag{position:absolute;right:10px;top:10px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(18,48,106,.85);color:#fff}
+.cc .tag.Awards{background:linear-gradient(180deg,#e2b53c,#a8790f)}
+.cc .tag.Education{background:#c4122f}
+.cc .bd{padding:14px 16px 16px;border-top:1px solid var(--rule)}
+.cc b{display:block;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif}
+.cc small{display:block;color:var(--mute);font-size:13px;margin-top:5px}
+.cc:hover{transform:translateY(-3px);border-color:#c9971c;box-shadow:0 14px 30px rgba(18,48,106,.16)}
+.cc:hover .th img.sc{transform:scale(1.04)}
+.cc:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cc[hidden]{display:none}
+.cnote{font-size:13.5px;color:var(--mute);margin:16px 0 0;display:flex;gap:8px;align-items:center}
+.cnote svg{width:16px;height:16px;flex:none}
+dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:#fff}
+dialog.lb::backdrop{background:rgba(6,14,32,.88);backdrop-filter:blur(6px)}
+.lb .in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:18px max(18px,4vw)}
+.lb .top{display:flex;align-items:center;gap:14px}
+.lb .top .lg{width:40px;height:40px}
+.lb .top div{flex:1;min-width:0}
+.lb .top b{display:block;font:600 22px/1.2 "Cormorant Garamond",Georgia,serif}
+.lb .top small{color:#b9cdf5;font-size:14px}
+.lb .stage{position:relative;min-height:0}
+.lb .stage img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.lb .bar2{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;color:#cfdbf5}
+.lb button,.lb a.ob{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:500 14px Inter,sans-serif;text-decoration:none;padding:0 14px}
+.lb button:hover,.lb a.ob:hover{background:rgba(255,255,255,.18)}
+.lb button:focus-visible,.lb a.ob:focus-visible{outline:2px solid #f3dc92;outline-offset:2px}
+.lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cc b{font-size:16px}.lb .top b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.cc,.cc:hover,.cc .th img.sc,.cc:hover .th img.sc{transition:none;transform:none}}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .doc{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 16px;border-radius:12px;background:var(--card);border:1px solid var(--rule);color:inherit;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
 .doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#c9971c,#f3dc92,#c9971c)}
 .doc .dt{flex:1;min-width:0}
@@ -221,6 +268,9 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
   <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d6b6"/><stop offset="1" stop-color="#dca279"/></linearGradient>
   <radialGradient id="gSun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffc83a"/><stop offset="1" stop-color="#ee8a0c"/></radialGradient>
  </defs>
+ <symbol id="tg" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="13" ry="2" fill="#0b1d42" opacity=".16"/><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6f2"/><stop offset="1" stop-color="#1a8ad0"/></linearGradient></defs><circle cx="24" cy="22" r="19" fill="url(#gTg)"/><path d="M8 13a19 19 0 0 1 32 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><path d="M13.5 21.6l17.7-6.8c.8-.3 1.6.2 1.3 1.5l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2l-10.6 6.7-4.6-1.4c-1-.3-1-1 .4-1.5z" fill="#fff"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
  <symbol id="fpdf" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="13" ry="1.8" fill="#0b1d42" opacity=".16"/><path d="M11 3h19l9 9v30a2.5 2.5 0 0 1-2.5 2.5h-25A2.5 2.5 0 0 1 9 42V5.5A2.5 2.5 0 0 1 11.5 3z" fill="url(#gP)" stroke="#c3cee0"/><path d="M30 3v7a2 2 0 0 0 2 2h7z" fill="#dfe6f2" stroke="#c3cee0" stroke-linejoin="round"/><g stroke="#c9d5ea" stroke-width="2" stroke-linecap="round"><path d="M15 15h11M15 20h17M15 25h14"/></g><rect x="4" y="29" width="28" height="12" rx="2.5" fill="url(#gR)"/><path d="M5 30.2h26" stroke="#fff" stroke-opacity=".35"/><text x="18" y="38.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="8" fill="#fff" letter-spacing=".5">PDF</text></symbol>
  <symbol id="fdoc" viewBox="0 0 48 48"><ellipse cx="24" cy="45.5" rx="13" ry="1.8" fill="#0b1d42" opacity=".16"/><path d="M11 3h19l9 9v30a2.5 2.5 0 0 1-2.5 2.5h-25A2.5 2.5 0 0 1 9 42V5.5A2.5 2.5 0 0 1 11.5 3z" fill="url(#gP)" stroke="#c3cee0"/><path d="M30 3v7a2 2 0 0 0 2 2h7z" fill="#dfe6f2" stroke="#c3cee0" stroke-linejoin="round"/><g stroke="#c9d5ea" stroke-width="2" stroke-linecap="round"><path d="M15 15h11M15 20h17M15 25h14"/></g><rect x="4" y="29" width="28" height="12" rx="2.5" fill="url(#gB)"/><path d="M5 30.2h26" stroke="#fff" stroke-opacity=".35"/><text x="18" y="38.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="7.4" fill="#fff" letter-spacing=".4">DOCX</text></symbol>
@@ -244,7 +294,7 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
  <symbol id="pin" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="8" ry="2" fill="#000" opacity=".25"/><path d="M24 44s-14-13.5-14-25a14 14 0 0 1 28 0c0 11.5-14 25-14 25z" fill="url(#gR)"/><circle cx="24" cy="19" r="5.2" fill="#fff"/><ellipse cx="17.5" cy="12" rx="3" ry="5" fill="#fff" opacity=".3" transform="rotate(30 17.5 12)"/></symbol>
 </svg>
 
-<nav id="nav"><i id="prog"></i><div class="wrap"><b>Uy Monyroth</b><a href="#career">Career</a><a href="#work">What I do</a><a href="#experience">Experience</a><a href="#training">Training</a><a href="#awards">Awards</a><a href="#docs">Documents</a><a href="cover-letter.html">Cover letter</a><a class="cv" href="cv.html">Full CV</a></div></nav>
+<nav id="nav"><i id="prog"></i><div class="wrap"><b>Uy Monyroth</b><a href="#career">Career</a><a href="#work">What I do</a><a href="#experience">Experience</a><a href="#training">Training</a><a href="#certs">Certificates</a><a href="#docs">Documents</a><a href="cover-letter.html">Cover letter</a><a class="cv" href="cv.html">Full CV</a></div></nav>
 
 <header class="band cover"><div class="wrap hero">
   <div class="me">
@@ -359,13 +409,27 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
 </div></section>
 
 <a id="totop" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-<section class="band tint" id="docs"><div class="wrap">
+<section class="band tint" id="certs"><div class="wrap">
+  <h2>Certificates</h2>
+  <p class="sub">Every degree, course and award listed here, backed by the original certificate. Click any certificate to view it full size.</p>
+  <div class="cfil" role="group" aria-label="Filter certificates" id="cfil"></div>
+  <div class="cgrid" id="cgrid"></div>
+  <p class="cnote"><svg><use href="#lock"/></svg>Dates of birth and certificate numbers are blurred for privacy. Originals are available on request.</p>
+</div></section>
+<dialog class="lb" id="lb" aria-labelledby="lbT"><div class="in">
+  <div class="top"><img class="lg" id="lbL" alt="" hidden><div><b id="lbT"></b><small id="lbS"></small></div><button type="button" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="stage"><img id="lbI" alt=""></div>
+  <div class="bar2"><button type="button" id="lbP" aria-label="Previous certificate"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span id="lbN" aria-live="polite"></span><button type="button" id="lbF" aria-label="Next certificate"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><a class="ob" id="lbO" href="#" target="_blank" rel="noopener">Open full size</a></div>
+</div></dialog>
+
+<section class="band" id="docs"><div class="wrap">
   <h2>Documents</h2>
   <p class="sub">Download my application documents, ready to print or attach to an email.</p>
-  <div class="grid3 docs">
-    <a class="doc rv" href="Uy_Monyroth_CV.pdf" download><span class="ic"><svg class="x"><use href="#fpdf"/></svg></span><span class="dt"><b>Curriculum vitae</b><small>PDF · 2 A4 pages · 1.0 MB</small></span><span class="dlb" aria-hidden="true"><svg class="i"><use href="#dl"/></svg></span></a>
-    <a class="doc rv" href="Uy_Monyroth_Cover_Letter.pdf" download><span class="ic"><svg class="x"><use href="#fpdf"/></svg></span><span class="dt"><b>Cover letter</b><small>PDF · 1 A4 page · 190 KB</small></span><span class="dlb" aria-hidden="true"><svg class="i"><use href="#dl"/></svg></span></a>
+  <div class="docs">
+    <a class="doc rv" href="Uy_Monyroth_CV.pdf" download><span class="ic"><svg class="x"><use href="#fpdf"/></svg></span><span class="dt"><b>Curriculum vitae</b><small>PDF · 2 A4 pages · 1.1 MB</small></span><span class="dlb" aria-hidden="true"><svg class="i"><use href="#dl"/></svg></span></a>
+    <a class="doc rv" href="Uy_Monyroth_Cover_Letter.pdf" download><span class="ic"><svg class="x"><use href="#fpdf"/></svg></span><span class="dt"><b>Cover letter</b><small>PDF · 1 A4 page · 408 KB</small></span><span class="dlb" aria-hidden="true"><svg class="i"><use href="#dl"/></svg></span></a>
     <a class="doc rv" href="Uy_Monyroth_Cover_Letter.docx" download><span class="ic"><svg class="x"><use href="#fdoc"/></svg></span><span class="dt"><b>Cover letter, editable</b><small>Word · tailor it to any role · 16 KB</small></span><span class="dlb" aria-hidden="true"><svg class="i"><use href="#dl"/></svg></span></a>
+    <a class="doc rv" href="Uy_Monyroth_Certificates.pdf" download><span class="ic"><svg class="x"><use href="#fpdf"/></svg></span><span class="dt"><b>Certificates</b><small>PDF · 19 pages · 5.3 MB</small></span><span class="dlb" aria-hidden="true"><svg class="i"><use href="#dl"/></svg></span></a>
   </div>
 </div></section>
 
@@ -376,6 +440,7 @@ svg.x{width:40px;height:40px;flex:none;overflow:visible}
   <div class="lines">
     <div class="line"><svg class="x"><use href="#phone"/></svg><div><small>Phone</small><strong>(+855) 17 690 122</strong></div><button class="btn o" data-copy="+85517690122" type="button">Copy</button></div>
     <div class="line"><svg class="x"><use href="#mail"/></svg><div><small>Email</small><strong>uymonyroth003@gmail.com</strong></div><button class="btn o" data-copy="uymonyroth003@gmail.com" type="button">Copy</button></div>
+    <div class="line"><svg class="x"><use href="#tg"/></svg><div><small>Telegram</small><strong>@Monyroth_Uy</strong></div><a class="btn o" href="https://t.me/Monyroth_Uy" target="_blank" rel="noopener">Message</a></div>
     <div class="line"><svg class="x"><use href="#pin"/></svg><div><small>Location</small><strong>Phnom Penh, Cambodia</strong></div></div>
   </div>
   <p class="foot">© <span id="yr">2026</span> Uy Monyroth</p>
@@ -388,16 +453,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const now=new Date(),nowY=now.getFullYear()+now.getMonth()/12;
 const T0=2011,T1=Math.max(2027,Math.ceil(nowY));
 const exp=[
- {k:"x0",w:"Mar 2022 – present",t:"Accounting Manager",o:"Westview Cambodian International School",d:"Lead the accounting team and own budget, payroll, tax compliance, external audit and Board reporting.",a:2022.17,b:nowY,c:"now",n:"Accounting Manager",s:"Westview Cambodian Int’l School"},
- {k:"x1",w:"Jan 2016 – Feb 2022",t:"Administrative and Finance Supervisor",o:"Learning Jungle International School",d:"Supervised the school’s administration and finance for six years after an early promotion.",a:2016,b:2022.08,n:"Admin & Finance Supervisor",s:"Learning Jungle Int’l School"},
- {k:"x2",w:"Feb 2015 – Dec 2015",t:"Accounting Executive",o:"Learning Jungle International School",d:"Kept the school’s day-to-day accounting records.",a:2015.08,b:2016,n:"Accounting Executive",s:"Learning Jungle"},
+ {k:"x0",w:"Mar 2022 – present",t:"Accounting Manager",o:"Westview Cambodian International School",d:"Lead the accounting team and own budget, payroll, tax compliance, external audit and Board reporting.",a:2022.17,b:nowY,c:"now",n:"Accounting Manager",s:"Westview Cambodian Int’l School",l:"westview"},
+ {k:"x1",w:"Jan 2016 – Feb 2022",t:"Administrative and Finance Supervisor",o:"Learning Jungle International School",d:"Supervised the school’s administration and finance for six years after an early promotion.",a:2016,b:2022.08,n:"Admin & Finance Supervisor",s:"Learning Jungle Int’l School",l:"learning-jungle"},
+ {k:"x2",w:"Feb 2015 – Dec 2015",t:"Accounting Executive",o:"Learning Jungle International School",d:"Kept the school’s day-to-day accounting records.",a:2015.08,b:2016,n:"Accounting Executive",s:"Learning Jungle",l:"learning-jungle"},
  {k:"x3",w:"Jun 2014 – Feb 2015",t:"Accountant",o:"Akphiwath Sambath Baitang Import & Export Co., Ltd",d:"Accountant for an import and export trading company.",a:2014.42,b:2015.08,n:"Accountant",s:"Akphiwath Sambath Baitang"},
  {k:"x4",w:"Jan 2014 – Apr 2014",t:"Assistant Accountant",o:"Penanshin Shipping (Cambodia) Co., Ltd",d:"First accounting role, supporting a shipping company’s accounts.",a:2014,b:2014.33,n:"Assistant Accountant",s:"Penanshin Shipping"}];
 const edu=[
- {k:"u0",w:"2017 – 2020",t:"Master’s Degree in Auditing and Accounting",o:"Norton University",a:2017,b:2020,n:"Master’s, Auditing & Accounting",s:"Norton University"},
- {k:"u1",w:"2011 – 2015",t:"Bachelor’s Degree in Finance and Banking",o:"National University of Management (NUM)",a:2011,b:2015,n:"BA Finance & Banking",s:"NUM"},
- {k:"u2",w:"2011 – 2012",t:"Certificate of Foundation Year",o:"National University of Management (NUM)"},
- {k:"u3",w:"2008 – 2011",t:"High School Diploma",o:"Hun Sen Bunrany Wat Phnom High School"}];
+ {k:"u0",w:"2017 – 2020",t:"Master’s Degree in Auditing and Accounting",o:"Norton University",a:2017,b:2020,n:"Master’s, Auditing & Accounting",s:"Norton University",l:"norton",cf:"masters-norton"},
+ {k:"u1",w:"2011 – 2015",t:"Bachelor’s Degree in Finance and Banking",o:"National University of Management (NUM)",a:2011,b:2015,n:"BA Finance & Banking",s:"NUM",l:"num",cf:"bachelor-num"},
+ {k:"u2",w:"2011 – 2012",t:"Certificate of Foundation Year",o:"National University of Management (NUM)",l:"num"},
+ {k:"u3",w:"2008 – 2011",t:"High School Diploma",o:"Hun Sen Bunrany Wat Phnom High School",cf:"high-school-diploma"}];
 const rows=[edu[1],exp[4],exp[3],exp[2],exp[1],edu[0],exp[0]];
 const pc=y=>(y-T0)/(T1-T0)*100;
 const R=$('rows');
@@ -408,18 +473,34 @@ R.innerHTML=rows.map((r,i)=>{const l=pc(r.a),w=Math.max(pc(r.b)-l,1.2),right=l>5
 const A=$('axis');const yrs=[];for(let y=T0;y<=T1;y+=2)yrs.push(y);
 const drawAxis=()=>{const nar=A.clientWidth<520;A.innerHTML=yrs.filter((y,i)=>!nar||i%2==0).map(y=>`<span style="left:${pc(y)}%">${nar?"’"+String(y).slice(2):y}</span>`).join('')};
 const axisRO=new ResizeObserver(drawAxis);axisRO.observe(A);
-$('exp').innerHTML=exp.map(e=>`<li data-e="${e.k}"><div class="when">${esc(e.w)}</div><h3>${esc(e.t)}</h3><div class="org">${esc(e.o)}</div><p>${esc(e.d)}</p></li>`).join('');
-$('edu').innerHTML=edu.map(e=>`<div data-e="${e.k}"><span class="ic"><svg class="x"><use href="#cap"/></svg></span><p style="margin:0"><span class="yr">${esc(e.w)}</span><b>${esc(e.t)}</b><span>${esc(e.o)}</span></p></div>`).join('');
+$('exp').innerHTML=exp.map(e=>`<li data-e="${e.k}"${e.l?' class="hasl"':''}><div class="when">${esc(e.w)}</div><h3>${esc(e.t)}</h3><div class="org">${esc(e.o)}</div><p>${esc(e.d)}</p>${e.l?`<img class="lg" src="logos/${e.l}.jpg" alt="${esc(e.o)} logo" loading="lazy">`:''}</li>`).join('');
+$('edu').innerHTML=edu.map(e=>`<div data-e="${e.k}">${e.l?`<img class="lg" src="logos/${e.l}.jpg" alt="${esc(e.o)} logo" loading="lazy">`:'<span class="ic"><svg class="x"><use href="#cap"/></svg></span>'}<p style="margin:0"><span class="yr">${esc(e.w)}</span><b>${esc(e.t)}</b><span>${esc(e.o)}</span>${e.cf?`<button type="button" class="cv-link" data-cert="${e.cf}"><svg><use href="#eye"/></svg>View diploma</button>`:''}</p></div>`).join('');
 const tr=[
- {h:"Accounting and tax",c:[["Practical Cambodian Taxation and Payroll Management","Education Development Institute · Oct 2017"],["Professional Accounting Training Course","Professional Account Training Center & Tax Agent · 2014"]]},
- {h:"Software",c:[["Advanced Excel 2019","Institute of Finance and Accounting · 2022"],["QuickBooks","National University of Management · 2015"],["Advanced Excel Level I","International Computer Science Center · 2013"],["QuickBooks Pro","International Computer Science Center · 2013"],["Microsoft Word and Excel","Norman School · 2008"]]},
- {h:"Languages",c:[["Japanese language","Cambodia Japanese Center · 2012 to 2015"],["Hemispheres 1 and 2 (Levels 7 and 8)","Sovannaphumi School · 2011 to 2012"],["English for Communication","Cambodia Young’s Future Institute · 2012"],["Intermediate English","Newton Thilay School · 2008 to 2010"]]},
- {h:"Administration and exchange",c:[["Administrative Affairs and Secretary","Cambodia Young’s Future Institute · 2011"],["JENESYS youth exchange programme","Japan International Cooperation Center, Kagoshima · Dec 2010"]]}];
-$('tr').innerHTML=tr.map(g=>`<section><h3>${esc(g.h)}<em>${g.c.length}</em></h3><dl>${g.c.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl></section>`).join('');
+ {h:"Accounting and tax",c:[["Practical Cambodian Taxation and Payroll Management","Educational Development Institute · Oct 2017","tax-payroll-edi"],["Professional Accounting Training Course","Professional Account Training Center & Tax Agent · 2014","professional-accounting"]]},
+ {h:"Software",c:[["Advanced Excel 2019","Institute of Finance and Accounting · 2022","excel-2019-ifa"],["QuickBooks","National University of Management · 2015","quickbooks-num"],["Advanced Excel Level I","International Computer Science Center · 2013"],["QuickBooks Pro","International Computer Science Center · 2013","quickbooks-pro-icsc"],["Microsoft Word and Excel","Norman School · 2008","word-excel-norman"]]},
+ {h:"Languages",c:[["Japanese language","Cambodia Japanese Center · 2012 to 2015"],["Hemispheres 1 and 2 (Levels 7 and 8)","Sovannaphumi School · 2011 to 2012","hemispheres-sovannaphumi"],["English for Communication","Cambodia Young’s Future Institute · 2012","english-communication-cyfi"],["Intermediate English","Newton Thilay School · 2008 to 2010","english-newton-thilay"]]},
+ {h:"Administration and exchange",c:[["Administrative Affairs and Secretary","Cambodia Young’s Future Institute · 2011","admin-secretary-cyfi"],["JENESYS youth exchange programme","Japan International Cooperation Center, Kagoshima · Dec 2010","jenesys-jice"]]}];
+$('tr').innerHTML=tr.map(g=>`<section><h3>${esc(g.h)}<em>${g.c.length}</em></h3><dl>${g.c.map(c=>`<dt>${esc(c[0])}${c[2]?`<button type="button" class="cv-link" data-cert="${c[2]}" aria-label="View certificate: ${esc(c[0])}"><svg><use href="#eye"/></svg></button>`:''}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl></section>`).join('');
 $('ntr').textContent=tr.reduce((s,g)=>s+g.c.length,0);
 const medal=g=>`<svg viewBox="0 0 64 64"><path d="M17 1h12l9 25H26z" fill="url(#gR)"/><path d="M47 1H35l-9 25h12z" fill="#8f0c22"/><path d="M21 1h3.5l9 25H30z" fill="#fff" opacity=".35"/><path d="M38 1h3l-9 25h-3z" fill="#fff" opacity=".12"/><rect x="24" y="22" width="16" height="6" rx="2" fill="url(#${g})"/><circle cx="32" cy="42" r="20" fill="url(#${g})"/><circle cx="32" cy="42" r="20" fill="none" stroke="#000" stroke-opacity=".18"/><circle cx="32" cy="42" r="15" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/><circle cx="32" cy="42" r="13.6" fill="none" stroke="#000" stroke-opacity=".12"/><path d="M32 32.5l3 6.1 6.7.9-4.9 4.6 1.2 6.6-6-3.2-6 3.2 1.2-6.6-4.9-4.6 6.7-.9z" fill="#fff" opacity=".9"/><path d="M32 32.5l3 6.1 6.7.9-4.9 4.6 1.2 6.6-6-3.2z" fill="#000" opacity=".08"/><ellipse cx="24" cy="33" rx="7" ry="3.6" fill="#fff" opacity=".45" transform="rotate(-35 24 33)"/></svg>`;
-const aw=[["2024","Gold Award for Outstanding Commitment and Loyalty","Westview Cambodian International School","gG"],["2023","Gold Award for Outstanding Commitment and Loyalty","Westview Cambodian International School","gG"],["2010","Award, Asian International Children’s Video and Film Festival","Inaugural festival in Cambodia, Cambodia-Japan Cooperation Center","gSv"]];
-$('medals').innerHTML=aw.map(a=>`<div>${medal(a[3])}<span class="y">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div>`).join('');
+const aw=[["2024","Gold Award for Outstanding Commitment and Loyalty","Westview Cambodian International School","gG","gold-award-2024"],["2023","Gold Award for Outstanding Commitment and Loyalty","Westview Cambodian International School","gG","gold-award-2023"],["2010","Jury Award, Asian International Children’s Video and Film Festival","Inaugural festival in Cambodia, Cambodia-Japan Cooperation Center","gSv","film-festival-certificate"]];
+$('medals').innerHTML=aw.map(a=>`<div>${medal(a[3])}<span class="y">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p>${a[4]?`<button type="button" class="cv-link" data-cert="${a[4]}"><svg><use href="#eye"/></svg>View award</button>`:''}</div>`).join('');
+const CERTS=[{"s": "masters-norton", "g": "Education", "t": "Master's Degree in Auditing and Accounting", "o": "Norton University", "d": "Jan 2021", "l": "norton", "w": 1800, "h": 1344}, {"s": "bachelor-num", "g": "Education", "t": "Bachelor of Finance (Finance and Banking)", "o": "National University of Management", "d": "Mar 2016", "l": "num", "w": 1800, "h": 1274}, {"s": "high-school-diploma", "g": "Education", "t": "High School Diploma", "o": "Hun Sen Bunrany Wat Phnom High School", "d": "2011", "l": null, "w": 1263, "h": 1800}, {"s": "excel-2019-ifa", "g": "Training", "t": "Advanced Excel 2019", "o": "Institute of Finance and Accounting", "d": "Sep–Nov 2022", "l": "ifa", "w": 1800, "h": 1211}, {"s": "tax-payroll-edi", "g": "Training", "t": "Practical Cambodian Taxation and Payroll Management", "o": "Educational Development Institute", "d": "28–29 Oct 2017", "l": "edi", "w": 1263, "h": 1800}, {"s": "quickbooks-num", "g": "Training", "t": "QuickBooks", "o": "National University of Management", "d": "Apr–Jul 2015", "l": "num", "w": 1800, "h": 1259}, {"s": "professional-accounting", "g": "Training", "t": "Professional Account Training Course", "o": "Professional Account Training Center & Tax Agent", "d": "Sep–Dec 2014", "l": null, "w": 1239, "h": 1800}, {"s": "quickbooks-pro-icsc", "g": "Training", "t": "QuickBooks Pro", "o": "International Computer Science Center", "d": "Apr–Jul 2013", "l": null, "w": 1800, "h": 1271}, {"s": "english-communication-cyfi", "g": "Training", "t": "English for Communication", "o": "Cambodian Youth’s Future Institute", "d": "May–Aug 2012", "l": null, "w": 1800, "h": 1282}, {"s": "hemispheres-sovannaphumi", "g": "Training", "t": "Hemispheres 1, Level 7C", "o": "Sovannaphumi School", "d": "2011–2012", "l": null, "w": 1266, "h": 1800}, {"s": "admin-secretary-cyfi", "g": "Training", "t": "Administrative Affairs and Secretary", "o": "Cambodian Youth’s Future Institute", "d": "Sep–Dec 2011", "l": null, "w": 1800, "h": 1298}, {"s": "jenesys-jice", "g": "Training", "t": "JENESYS youth exchange programme", "o": "Japan International Cooperation Center", "d": "1–9 Dec 2010", "l": "jice", "w": 1246, "h": 1800}, {"s": "english-newton-thilay", "g": "Training", "t": "Intermediate English", "o": "Newton Thilay School", "d": "2008–2010", "l": null, "w": 1247, "h": 1800}, {"s": "word-excel-norman", "g": "Training", "t": "Basic Typing, MS-DOS, Word and Excel", "o": "Norman School", "d": "2008", "l": null, "w": 1800, "h": 1245}, {"s": "gold-award-2024", "g": "Awards", "t": "Employee of the Year, Gold Award", "o": "Westview Cambodian International School", "d": "2024", "l": "westview", "w": 1184, "h": 1800}, {"s": "gold-award-2023", "g": "Awards", "t": "Employee of the Year, Gold Award", "o": "Westview Cambodian International School", "d": "2023", "l": "westview", "w": 1257, "h": 1800}, {"s": "film-festival-certificate", "g": "Awards", "t": "Jury Award, Asian International Children’s Film Festival", "o": "Cambodia-Japan Cooperation Center (CJCC)", "d": "Oct 2010", "l": "cjcc", "w": 1284, "h": 1800}, {"s": "film-festival-trophy", "g": "Awards", "t": "Festival trophy", "o": "Cambodia-Japan Cooperation Center (CJCC)", "d": "Oct 2010", "l": "cjcc", "w": 1356, "h": 1800}];
+{const G=['All','Education','Training','Awards'],fil=$('cfil'),grid=$('cgrid');
+ grid.innerHTML=CERTS.map((c,i)=>`<button type="button" class="cc rv" data-i="${i}" data-g="${c.g}"><span class="th"><img class="sc" src="certs/thumbs/${c.s}.jpg" alt="" loading="lazy" decoding="async">${c.l?`<img class="lg" src="logos/${c.l}.jpg" alt="" loading="lazy">`:''}<span class="tag ${c.g}">${c.g==='Awards'?'Award':c.g==='Education'?'Degree':'Course'}</span></span><span class="bd"><b>${esc(c.t)}</b><small>${esc(c.o)} · ${esc(c.d)}</small></span></button>`).join('');
+ fil.innerHTML=G.map((g,i)=>`<button type="button" aria-pressed="${i===0}" data-g="${g}">${g}<em>${g==='All'?CERTS.length:CERTS.filter(c=>c.g===g).length}</em></button>`).join('');
+ const cards=[...grid.children];let shown=CERTS.map((_,i)=>i);
+ fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;[...fil.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>{c.hidden=!(g==='All'||c.dataset.g===g);if(!c.hidden)c.classList.add('in')});shown=cards.filter(c=>!c.hidden).map(c=>+c.dataset.i)});
+ const lb=$('lb'),I=$('lbI'),T=$('lbT'),Sx=$('lbS'),L=$('lbL'),N=$('lbN'),O=$('lbO');let cur=0,list=[],opener=null;
+ const show=k=>{cur=(k+list.length)%list.length;const c=CERTS[list[cur]];I.src='certs/'+c.s+'.jpg';I.alt=c.t+', '+c.o;T.textContent=c.t;Sx.textContent=c.o+' · '+c.d;O.href='certs/'+c.s+'.jpg';if(c.l){L.src='logos/'+c.l+'.jpg';L.hidden=false}else L.hidden=true;N.textContent=(cur+1)+' of '+list.length;const nx=CERTS[list[(cur+1)%list.length]];new Image().src='certs/'+nx.s+'.jpg'};
+ const open=(idx,from,useList)=>{opener=from;list=useList||CERTS.map((_,i)=>i);show(Math.max(0,list.indexOf(idx)));lb.showModal()};
+ grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)open(+b.dataset.i,b,shown)});
+ document.addEventListener('click',e=>{const b=e.target.closest('.cv-link[data-cert]');if(!b)return;const idx=CERTS.findIndex(c=>c.s===b.dataset.cert);if(idx>=0)open(idx,b,[idx])});
+ $('lbP').onclick=()=>show(cur-1);$('lbF').onclick=()=>show(cur+1);$('lbX').onclick=()=>lb.close();
+ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}});
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))lb.close()});
+ lb.addEventListener('close',()=>{I.removeAttribute('src');if(opener)opener.focus()});
+ const one=()=>{const s=list.length<2;$('lbP').hidden=s;$('lbF').hidden=s;N.hidden=s};lb.addEventListener('toggle',one);new MutationObserver(one).observe(lb,{attributes:true,attributeFilter:['open']});}
 const mark=(key,on)=>{R.classList.toggle('focus',on);document.querySelectorAll('[data-e]').forEach(el=>el.classList.toggle(el.classList.contains('row')?'hl':'hlx',on&&el.dataset.e===key));document.querySelectorAll('.row').forEach(el=>{if(!on||el.dataset.e!==key)el.classList.remove('hl')})};
 const go=k=>{const t=document.querySelector(`li[data-e="${k}"],#edu [data-e="${k}"]`);if(t)t.scrollIntoView({block:'center'})};
 document.querySelectorAll('[data-e]').forEach(el=>{const k=el.dataset.e;
